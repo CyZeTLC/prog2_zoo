@@ -5,6 +5,7 @@ import de.cyzetlc.hsbi.animal.*;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 public class Enclosure<T extends Animal> {
@@ -34,6 +35,12 @@ public class Enclosure<T extends Animal> {
 
     public int size() {
         return inhabitants.size();
+    }
+
+    public Optional<T> findAnimalByName(String animalName) {
+        return inhabitants.stream()
+                .filter(animal -> animal.getName().equals(animalName))
+                .findFirst();
     }
 
     @Override

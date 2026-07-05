@@ -62,6 +62,22 @@ public class Zoo {
                 .findFirst();
     }
 
+    public Optional<Animal> findAnimalByName(String animalName) {
+        LOGGER.info(() -> "findAnimalByName aufgerufen mit animalName='" + animalName + "'");
+
+        Optional<Animal> result = enclosures.stream()
+                .<Animal>flatMap(enclosure -> enclosure.findAnimalByName(animalName).stream())
+                .findFirst();
+
+        if (result.isEmpty()) {
+            LOGGER.warning(() -> "findAnimalByName: kein Tier mit dem Namen '" + animalName + "' gefunden");
+        } else {
+            LOGGER.fine(() -> "findAnimalByName: Tier '" + animalName + "' gefunden");
+        }
+
+        return result;
+    }
+
     public List<Animal> getAllAnimals() {
         LOGGER.info("getAllAnimals aufgerufen");
 
